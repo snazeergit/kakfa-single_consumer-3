@@ -1,14 +1,9 @@
 package com.booking.kafkaorders.api;
 
-import com.booking.kafkaorders.event.OrderEvent;
 import com.booking.kafkaorders.messaging.OrderProducer;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -22,16 +17,12 @@ public class OrderController {
         this.producer = producer;
     }
 
-    @PostMapping
+    @PostMapping("/{message}")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public OrderEvent createOrder(@Valid @RequestBody CreateOrderRequest request) {
-        OrderEvent event = new OrderEvent(
-                UUID.randomUUID().toString(),
-                request.item(),
-                request.quantity(),
-                Instant.now()
-        );
-        producer.publish(event);
-        return event;
+    public String createOrder(@Valid @PathVariable String message) {
+        for (int i = 0; i < 100; i++) {
+            producer.publish(message);
+        }
+       return "Message created successfully";
     }
 }
