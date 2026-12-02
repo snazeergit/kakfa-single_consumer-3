@@ -17,15 +17,10 @@ public class OrderProducer {
     }
 
     public void publish(String message) {
-        kafkaTemplate.send(TOPIC, 1, null, message)
-                .whenComplete((result, error) -> {
-                    if (error != null) {
-                        log.error("Failed to publish message {}", message, error);
-                        return;
-                    }
-                    log.info(" Published message:  id= {} | topic={} | partition={} | offset={}",
-                            message, result.getRecordMetadata().topic(),
-                            result.getRecordMetadata().partition(), result.getRecordMetadata().offset());
-                });
+        kafkaTemplate.send(TOPIC, 0, null, "cheers");
+        kafkaTemplate.send(TOPIC, 1, null, message);
+        kafkaTemplate.send(TOPIC, 2, null, "hello");
+        kafkaTemplate.send(TOPIC, 3, null, "whatsup");
+        kafkaTemplate.send(TOPIC, 4, null, "howdy");
     }
 }

@@ -12,13 +12,13 @@ import org.springframework.stereotype.Component;
 public class OrderConsumer {
     private static final Logger log = LoggerFactory.getLogger(OrderConsumer.class);
 
-    @KafkaListener(topics = "msg_topic", topicPartitions = @TopicPartition(topic = "msg_topic", partitions = {"1"}))
+    @KafkaListener(topics = "msg_topic", topicPartitions = @TopicPartition(topic = "msg_topic", partitions = {"1", "2"}))
     public void consume(String msg,
                         @Header(KafkaHeaders.RECEIVED_TOPIC) String topic,
                         @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
                         @Header(KafkaHeaders.OFFSET) long offset,
                         @Header(KafkaHeaders.RECEIVED_TIMESTAMP) long receivedTimestamp) {
-        log.info("Consumed order:   id= {} | topic={} | partition={} | offset={} | item={} | quantity={} | createdAt={} | receivedTimestamp={}",
-                 topic, partition, offset,  receivedTimestamp);
+        log.info("Consumed order:  message={} | topic={} | partition={} | offset={}",
+                msg, topic, partition, offset);
     }
 }
